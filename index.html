@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL KAIROS | Themis 3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Fondo Premium (Orbes / Luces) -->
+    <div class="dynamic-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    <!-- Onboarding Registration Overlay -->
+    <div class="onboarding-overlay active" id="onboarding-overlay">
+        <div class="onboarding-card glass-panel">
+            <div class="onboarding-header">
+                <i data-lucide="shield" class="onboarding-icon"></i>
+                <h2>PORTAL KAIROS</h2>
+                <p>Simulador de Entrenamiento Táctico y Ético</p>
+            </div>
+
+            <div class="onboarding-content">
+                <p><strong>¿Qué es este simulador?</strong><br>
+                    Portal Kairos está diseñado para desarrollar competencias humanísticas en cadetes policiales. A
+                    través de diferentes MAZOS, practicarás la toma de decisiones éticas en situaciones de conflictos a
+                    nivel Personal, Familiar, Institucional y Comunitario.</p>
+
+                <p><strong>¿Cómo funciona?</strong><br>
+                    Selecciona un escenario, describe tu respuesta (por texto o voz), y recibe retroalimentación
+                    personalizada de Themis IA, un asistente basado en metodologías de paz (Galtung, Pesqueira, Zehr,
+                    Cortina, Bautista y Goleman). La retroalimentación es socrática y pedagógica, no punitiva.</p>
+            </div>
+
+            <form id="registration-form" class="registration-form">
+                <div class="form-group">
+                    <label for="cadet-name"><i data-lucide="user"></i> Nombre del Cadete / Oficial</label>
+                    <input type="text" id="cadet-name" required placeholder="Ej. Juan Pérez">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cadet-age"><i data-lucide="calendar"></i> Edad</label>
+                        <input type="number" id="cadet-age" required min="18" max="99" placeholder="Años">
+                    </div>
+                    <div class="form-group">
+                        <label for="cadet-gender"><i data-lucide="users"></i> Género</label>
+                        <select id="cadet-gender" required>
+                            <option value="" disabled selected>Selecciona...</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro / Prefiero no decirlo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cadet-institution"><i data-lucide="building"></i> Institución / Corporación</label>
+                    <input type="text" id="cadet-institution" required placeholder="Ej. Policía Municipal">
+                </div>
+
+                <button type="submit" class="btn-primary btn-start">
+                    Iniciar Entrenamiento <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- HUD -->
+        <header class="hud-panel glass-panel">
+            <div class="brand">
+                <i data-lucide="shield-check"></i>
+                <div>
+                    <h1>PORTAL KAIROS</h1>
+                    <span class="subtitle">Módulo: THEMIS 3.0</span>
+                </div>
+                <button id="btn-history" class="icon-btn tooltip" title="Ver Historial del Cadete">
+                    <i data-lucide="clipboard-list"></i>
+                    <span class="tooltiptext">Ver Historial</span>
+                </button>
+                <button id="btn-change-cadet-hud" class="icon-btn tooltip" title="Cambiar de Cadete">
+                    <i data-lucide="users"></i>
+                    <span class="tooltiptext">Cambiar Cadete</span>
+                </button>
+                <button id="btn-settings" class="icon-btn tooltip" title="Configurar THEMIS API">
+                    <i data-lucide="settings"></i>
+                    <span class="tooltiptext">Configuración</span>
+                </button>
+            </div>
+            <div class="stats-container">
+                <div class="stat-item tooltip">
+                    <div class="stat-label">
+                        <span class="stat-title"><i data-lucide="heart-handshake" class="icon-blue"></i> Dignidad</span>
+                        <span class="stat-num" id="val-dignity">50</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-blue" style="width: 50%" id="dignity-bar"></div>
+                    </div>
+                    <span class="tooltiptext">Dignity Points (Adela Cortina)</span>
+                </div>
+                <div class="stat-item tooltip">
+                    <div class="stat-label">
+                        <span class="stat-title"><i data-lucide="zap" class="icon-yellow"></i> Energía</span>
+                        <span class="stat-num" id="val-energy">80</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-yellow" style="width: 80%" id="energy-bar"></div>
+                    </div>
+                    <span class="tooltiptext">Capacidad Cognitiva y Empática</span>
+                </div>
+                <div class="stat-item reactivity-container tooltip">
+                    <div class="stat-label">
+                        <span class="stat-title"><i data-lucide="alert-triangle" class="icon-red"></i>
+                            Reactividad</span>
+                        <span class="stat-num" id="val-reactivity" style="color:var(--accent-red);">0/5</span>
+                    </div>
+                    <div class="gems" id="gems-container">
+                        <div class="gem empty"></div>
+                        <div class="gem empty"></div>
+                        <div class="gem empty"></div>
+                        <div class="gem empty"></div>
+                        <div class="gem empty"></div>
+                    </div>
+                    <span class="tooltiptext">Microviolencias (Johan Galtung)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-layout">
+            <!-- Left Column: Scenario & Deck Selector -->
+            <aside class="scenario-panel glass-panel" id="deck-panel">
+
+                <!-- Vista de Selección de Mazo (Pantalla Inicial) -->
+                <div id="deck-selector-view" class="deck-view active">
+                    <div class="panel-header">
+                        <h2>Ejes Transversales</h2>
+                        <span class="badge">Selecciona un Mazo</span>
+                    </div>
+                    <div class="scenario-content">
+                        <p class="scenario-desc">Ingresa el código de la tarjeta que obtuviste en el tablero del juego
+                            para iniciar el Protocolo SARA.</p>
+
+                        <div class="deck-list">
+                            <div class="deck-option" data-deck="SER">
+                                <i data-lucide="brain" class="deck-icon" style="color: #9f7aea;"></i>
+                                <div class="deck-info">
+                                    <h4>El SER</h4>
+                                    <span>Inteligencia Emocional</span>
+                                </div>
+                            </div>
+                            <div class="deck-option" data-deck="FAM">
+                                <i data-lucide="home" class="deck-icon" style="color: #ed8936;"></i>
+                                <div class="deck-info">
+                                    <h4>FAMILIA</h4>
+                                    <span>Vínculos Primarios</span>
+                                </div>
+                            </div>
+                            <div class="deck-option" data-deck="INS">
+                                <i data-lucide="shield" class="deck-icon" style="color: #63b3ed;"></i>
+                                <div class="deck-info">
+                                    <h4>INSTITUCIÓN</h4>
+                                    <span>Compañerismo InfoPol</span>
+                                </div>
+                            </div>
+                            <div class="deck-option" data-deck="TER">
+                                <i data-lucide="map" class="deck-icon" style="color: #48bb78;"></i>
+                                <div class="deck-info">
+                                    <h4>TERRITORIO</h4>
+                                    <span>Comunidad y Mediación</span>
+                                </div>
+                            </div>
+                            <div class="deck-option" data-deck="KAI">
+                                <i data-lucide="star" class="deck-icon" style="color: #ecc94b;"></i>
+                                <div class="deck-info">
+                                    <h4>KAIROS</h4>
+                                    <span>Momentos de Crisis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-input-section" id="card-input-section" style="display: none;">
+                            <label id="lbl-selected-deck">Mazo: --</label>
+                            <div class="input-inline">
+                                <input type="number" id="card-number" placeholder="Núm. de Tarjeta (Ej. 01)" min="1"
+                                    max="50">
+                                <button class="btn-primary" id="btn-load-card">Cargar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista del Escenario Activo (Oculta hasta cargar tarjeta) -->
+                <div id="active-scenario-view" class="deck-view" style="display: none;">
+                    <div class="panel-header">
+                        <h2 id="scenario-deck-title">Mazo TERRITORIO</h2>
+                        <span class="badge" id="scenario-id-badge">TER-01</span>
+                    </div>
+                    <div class="scenario-content">
+                        <div class="scenario-image" id="scenario-img-container">
+                            <i data-lucide="message-square-warning" class="scenario-icon" id="scenario-icon-main"></i>
+                        </div>
+                        <h3 id="scenario-title">Discusión Vecinal por Ruido</h3>
+                        <p class="scenario-desc" id="scenario-desc">Recibes un reporte al 911 a las 2:00 AM...</p>
+
+                        <div class="objective" id="scenario-objective-box">
+                            <h4 id="scenario-objective-title">Objetivo</h4>
+                            <p id="scenario-objective-text">Desescalar la situación sin recurrir a la fuerza u órdenes
+                                punitivas.</p>
+                        </div>
+
+                        <button class="btn-secondary" id="btn-change-card" style="margin-top: 1rem; width: 100%;">
+                            <i data-lucide="arrow-left"></i> Cambiar Tarjeta
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Terminal -->
+            <section class="terminal-panel glass-panel">
+                <div class="terminal-history" id="chat-history">
+                    <!-- Dynamic Messages go here -->
+                </div>
+
+                <div class="terminal-input-area">
+                    <div class="input-wrapper">
+                        <i data-lucide="terminal" class="input-icon"></i>
+                        <textarea id="user-input"
+                            placeholder="Comando de Intervención (Ej. 'Señores, sepárense de inmediato o los detengo por alteración del orden público...')"
+                            rows="2"></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="btn-send">
+                            Enviar <i data-lucide="send"></i>
+                        </button>
+                        <button class="icon-btn mic-btn tooltip" id="btn-mic">
+                            <i data-lucide="mic"></i>
+                            <span class="tooltiptext">Dictar por voz</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="settings-overlay" id="settings-overlay">
+            <div class="settings-modal glass-panel">
+                <div class="modal-header">
+                    <h2><i data-lucide="key"></i> Configuración THEMIS (LLM)</h2>
+                    <button id="btn-close-settings" class="icon-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="settings-desc">Ingresa tu API Key de Google Gemini para habilitar la evaluación dinámica
+                        de THEMIS. Esta clave se guarda localmente en tu navegador y no se envía a ningún otro servidor.
+                    </p>
+                    <div class="input-group">
+                        <label for="api-key-input">Gemini API Key</label>
+                        <input type="password" id="api-key-input" placeholder="AIzaSy...">
+                    </div>
+                    <button class="btn-primary" id="btn-save-settings">Guardar Configuración</button>
+                    <p id="settings-status" class="status-msg"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Modal -->
+        <div class="settings-overlay" id="history-overlay">
+            <div class="settings-modal glass-panel" style="max-width: 800px; width: 95%;">
+                <div class="modal-header">
+                    <h2><i data-lucide="clipboard-list"></i> Historial de Entrenamiento</h2>
+                    <button id="btn-close-history" class="icon-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="history-feed-container" id="history-feed-container">
+                        <!-- History Cards go here (JS) -->
+                    </div>
+
+                    <button class="btn-primary btn-start" id="btn-reset-simulator"
+                        style="background-color: rgba(239, 68, 68, 0.8); margin-top: 1.5rem;">
+                        <i data-lucide="trash-2"></i> Borrar Perfil y Reiniciar Simulador
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crisis Overlay -->
+        <div class="crisis-overlay" id="crisis-overlay">
+            <div class="crisis-modal glass-panel">
+                <i data-lucide="alert-octagon" class="crisis-icon"></i>
+                <h2>MODO ESPEJO RESTAURATIVO</h2>
+                <p>Secuestro amigdalino detectado. Has acumulado 5 gemas rojas.</p>
+                <div class="crisis-quote">
+                    "La violencia, sea verbal o física, es siempre la confirmación del fracaso de la inteligencia humana
+                    y de la capacidad de convivir." - Xavier Jares
+                </div>
+                <button class="btn-primary" id="btn-restart" style="margin: 0 auto;">Iniciar Proceso de
+                    Reparación</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>
